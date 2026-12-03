@@ -1,0 +1,691 @@
+{
+  "data": {
+    "n": 10000,
+    "failures": 339,
+    "audit": {
+      "failure_without_mode": 9,
+      "mode_without_failure": 18,
+      "mode_without_failure_breakdown": {
+        "twf": 0,
+        "hdf": 0,
+        "pwf": 0,
+        "osf": 0,
+        "rnf": 18
+      },
+      "multi_mode_failures": 24,
+      "type_share_observed": {
+        "L": 0.6,
+        "M": 0.2997,
+        "H": 0.1003
+      },
+      "type_share_uci": {
+        "L": 0.5,
+        "M": 0.3,
+        "H": 0.2
+      },
+      "type_counts": {
+        "L": 6000,
+        "M": 2997,
+        "H": 1003
+      },
+      "mode_counts_observed": {
+        "twf": 46,
+        "hdf": 115,
+        "pwf": 95,
+        "osf": 98,
+        "rnf": 19
+      },
+      "mode_counts_uci": {
+        "twf": 51,
+        "hdf": 115,
+        "pwf": 95,
+        "osf": 98,
+        "rnf": 5
+      }
+    }
+  },
+  "probability": {
+    "n": 10000,
+    "p_failure": 0.0339,
+    "p_type": {
+      "L": 0.6,
+      "M": 0.2997,
+      "H": 0.1003
+    },
+    "p_failure_given_type": {
+      "L": 0.03916666666666667,
+      "M": 0.02769436102769436,
+      "H": 0.020937188434695914
+    },
+    "total_probability_check": 0.0339,
+    "p_type_given_failure_bayes": {
+      "L": 0.6932153392330384,
+      "M": 0.2448377581120944,
+      "H": 0.06194690265486727
+    },
+    "p_type_given_failure_empirical": {
+      "L": 0.6932153392330384,
+      "M": 0.2448377581120944,
+      "H": 0.061946902654867256
+    },
+    "p_mode_given_failure": {
+      "Tool wear": 0.13569321533923304,
+      "Heat dissipation": 0.3392330383480826,
+      "Power": 0.28023598820059,
+      "Overstrain": 0.2890855457227139,
+      "Random": 0.0029498525073746312
+    }
+  },
+  "stress_events": {
+    "quantile": 0.9,
+    "torque_threshold": 52.6,
+    "wear_threshold": 195.0,
+    "p_A": 0.1014,
+    "p_B": 0.1037,
+    "p_A_and_B": 0.0092,
+    "p_A_times_p_B": 0.01051518,
+    "assoc_chi2": 2.0423674002605177,
+    "assoc_p": 0.15297141242358392,
+    "p_F": 0.0339,
+    "p_F_given_A": 0.18244575936883628,
+    "ci_A_low": 0.15988752422168215,
+    "ci_A_high": 0.2074009720180364,
+    "n_A": 1014,
+    "x_A": 185,
+    "p_F_given_B": 0.12632594021215043,
+    "ci_B_low": 0.10747541834050843,
+    "ci_B_high": 0.14793471791780402,
+    "n_B": 1037,
+    "x_B": 131,
+    "p_F_given_A_and_B": 0.6847826086956522,
+    "ci_A_and_B_low": 0.5840668992376271,
+    "ci_A_and_B_high": 0.770685630808991,
+    "n_A_and_B": 92,
+    "x_A_and_B": 63,
+    "p_F_given_neither": 0.0106951871657754,
+    "ci_neither_low": 0.008668969289755041,
+    "ci_neither_high": 0.01318869685827008,
+    "n_neither": 8041,
+    "x_neither": 86
+  },
+  "batch_model": {
+    "block_size": 100,
+    "n_blocks": 100,
+    "p_hat": 0.0339,
+    "binomial_mean": 3.39,
+    "binomial_var": 3.275079,
+    "observed_mean": 3.39,
+    "observed_var": 14.664545454545449,
+    "fano_factor": 4.325824617860015,
+    "variance_ratio_binomial": 4.477615793251231,
+    "max_block_failures": 18,
+    "blocks_with_10plus": 8,
+    "blocks_with_0_to_3": 76,
+    "p_zero_failures_binom": 0.03178397503693644,
+    "p_zero_failures_poisson": 0.033708676899572396,
+    "p_at_least_5_binom": 0.2519727845081267,
+    "p_at_least_5_poisson": 0.253961756155862,
+    "p_at_least_5_observed": 0.16,
+    "gof_chi2": 42.32540402452679,
+    "gof_df": 5,
+    "gof_p": 5.061508315204399e-08,
+    "geometric_mean_ops_to_first_failure": 29.498525073746315,
+    "p_no_failure_in_20_ops": 0.5016971595424152
+  },
+  "distributions": {
+    "normal_fits": [
+      {
+        "variable": "air_temp_k",
+        "mean": 300.00493,
+        "sd": 2.0002586829157516,
+        "skewness": 0.11425677871921001,
+        "excess_kurtosis": -0.8361436902603168,
+        "dagostino_p_full_n": 1.0072499825447258e-223,
+        "shapiro_n500_p": 2.1944674170781194e-05,
+        "fail_to_reject_normal_n500": false
+      },
+      {
+        "variable": "process_temp_k",
+        "mean": 310.00555999999995,
+        "sd": 1.4837342191657208,
+        "skewness": 0.015025013585251368,
+        "excess_kurtosis": -0.5000844728185383,
+        "dagostino_p_full_n": 2.9291285510027176e-42,
+        "shapiro_n500_p": 0.002707513268694007,
+        "fail_to_reject_normal_n500": false
+      },
+      {
+        "variable": "rpm",
+        "mean": 1538.7761,
+        "sd": 179.2840959134266,
+        "skewness": 1.9928720166048541,
+        "excess_kurtosis": 7.38864900426004,
+        "dagostino_p_full_n": 0.0,
+        "shapiro_n500_p": 1.9954872562167045e-21,
+        "fail_to_reject_normal_n500": false
+      },
+      {
+        "variable": "torque_nm",
+        "mean": 39.986909999999995,
+        "sd": 9.968933725121337,
+        "skewness": -0.009515168291199682,
+        "excess_kurtosis": -0.013833934642790258,
+        "dagostino_p_full_n": 0.8991516896381224,
+        "shapiro_n500_p": 0.7397906031688402,
+        "fail_to_reject_normal_n500": true
+      }
+    ],
+    "rpm": {
+      "aic_normal": 132161.2041279327,
+      "aic_lognormal": 130432.72836554026,
+      "delta_aic": 1728.475762392438,
+      "better": "lognormal",
+      "skewness": 1.9928720166048541
+    },
+    "tool_wear_uniform": {
+      "a": 0,
+      "b": 253,
+      "n_bins": 10,
+      "uniform_mean": 126.5,
+      "observed_mean": 107.951,
+      "uniform_sd": 73.32291592674149,
+      "observed_sd": 63.65414663663636,
+      "chi2": 1269.902236923077,
+      "df": 7,
+      "p": 5.3854018920543345e-270,
+      "share_above_200": 0.0762
+    },
+    "torque_tail": {
+      "threshold": 60.0,
+      "mean": 39.986909999999995,
+      "sd": 9.968933725121337,
+      "z": 2.0075456966443435,
+      "p_normal_model": 0.022345795022514974,
+      "p_empirical": 0.0236,
+      "p_failure_given_above": 0.4194915254237288,
+      "p_failure_given_below": 0.024580090126997134
+    },
+    "clt": {
+      "variable": "rpm",
+      "n": 30,
+      "reps": 5000,
+      "population_mean": 1538.7761,
+      "population_skew": 1.9928720166048541,
+      "theoretical_se": 32.731011171257755,
+      "simulated_mean_of_means": 1538.7134800000001,
+      "simulated_se": 32.985294383286075,
+      "skew_of_means": 0.3544840566755802
+    }
+  },
+  "inference": {
+    "failure_rate_ci": [
+      {
+        "group": "All",
+        "x": 339,
+        "n": 10000,
+        "p_hat": 0.0339,
+        "wald_low": 0.030353018027530997,
+        "wald_high": 0.037446981972469,
+        "wilson_low": 0.030528167026144658,
+        "wilson_high": 0.03762979625500005
+      },
+      {
+        "group": "L",
+        "x": 235,
+        "n": 6000,
+        "p_hat": 0.03916666666666667,
+        "wald_low": 0.03425809877290989,
+        "wald_high": 0.04407523456042345,
+        "wilson_low": 0.03454567511817827,
+        "wilson_high": 0.04437737141306182
+      },
+      {
+        "group": "M",
+        "x": 83,
+        "n": 2997,
+        "p_hat": 0.02769436102769436,
+        "wald_low": 0.021819443200205797,
+        "wald_high": 0.033569278855182925,
+        "wilson_low": 0.022396766712601497,
+        "wilson_high": 0.03420117794770735
+      },
+      {
+        "group": "H",
+        "x": 21,
+        "n": 1003,
+        "p_hat": 0.020937188434695914,
+        "wald_low": 0.012076609828564597,
+        "wald_high": 0.02979776704082723,
+        "wilson_low": 0.013734416412083072,
+        "wilson_high": 0.03179555101137592
+      }
+    ],
+    "group_tests": [
+      {
+        "variable": "air_temp_k",
+        "mean_fail": 300.88643067846607,
+        "ci_fail_low": 300.66512868832996,
+        "ci_fail_high": 301.1077326686022,
+        "mean_ok": 299.9739985508746,
+        "ci_ok_low": 299.93429697456816,
+        "ci_ok_high": 300.0137001271811,
+        "diff": 0.912432127591444,
+        "welch_t": 7.98170274373432,
+        "welch_df": 360.249540449815,
+        "welch_p": 1.9508090628956042e-14,
+        "welch_p_bonferroni": 1.5606472503164834e-13,
+        "levene_p": 0.3348628051108966,
+        "mannwhitney_p": 8.656108133039112e-17,
+        "cohens_d": 0.45769662205287276,
+        "significant": true
+      },
+      {
+        "variable": "process_temp_k",
+        "mean_fail": 310.2902654867257,
+        "ci_fail_low": 310.1445786172959,
+        "ci_fail_high": 310.43595235615544,
+        "mean_ok": 309.99556981678916,
+        "ci_ok_low": 309.9659175788352,
+        "ci_ok_high": 310.0252220547431,
+        "diff": 0.29469566993651597,
+        "welch_t": 3.898388190130948,
+        "welch_df": 366.764420929888,
+        "welch_p": 0.0001151323729442181,
+        "welch_p_bonferroni": 0.0009210589835537448,
+        "levene_p": 0.0001282888720864801,
+        "mannwhitney_p": 6.486083127989518e-05,
+        "cohens_d": 0.19873606386369788,
+        "significant": true
+      },
+      {
+        "variable": "rpm",
+        "mean_fail": 1496.486725663717,
+        "ci_fail_low": 1455.3619853114378,
+        "ci_fail_high": 1537.611466015996,
+        "mean_ok": 1540.2600144912535,
+        "ci_ok_low": 1536.9216537803582,
+        "ci_ok_high": 1543.5983752021489,
+        "diff": -43.77328882753659,
+        "welch_t": -2.086776240544015,
+        "welch_df": 342.4998844387028,
+        "welch_p": 0.03764747644388535,
+        "welch_p_bonferroni": 0.3011798115510828,
+        "levene_p": 6.603019954772709e-15,
+        "mannwhitney_p": 9.706907631568239e-63,
+        "cohens_d": -0.24438249676886892,
+        "significant": false
+      },
+      {
+        "variable": "torque_nm",
+        "mean_fail": 50.16814159292036,
+        "ci_fail_low": 48.418802010713044,
+        "ci_fail_high": 51.91748117512767,
+        "mean_ok": 39.62965531518476,
+        "ci_ok_low": 39.440753195437225,
+        "ci_ok_high": 39.8185574349323,
+        "diff": 10.538486277735593,
+        "welch_t": 11.780812727929135,
+        "welch_df": 345.98234465365084,
+        "welch_p": 3.6357389174387775e-27,
+        "welch_p_bonferroni": 2.908591133951022e-26,
+        "levene_p": 4.622859187067163e-34,
+        "mannwhitney_p": 2.262232331232534e-64,
+        "cohens_d": 1.0769742183217652,
+        "significant": true
+      },
+      {
+        "variable": "tool_wear_min",
+        "mean_fail": 143.78171091445427,
+        "ci_fail_low": 136.00854254438542,
+        "ci_fail_high": 151.5548792845231,
+        "mean_ok": 106.69371700652107,
+        "ci_ok_low": 105.43838627574438,
+        "ci_ok_high": 107.94904773729776,
+        "diff": 37.087993907933196,
+        "welch_t": 9.264289693324807,
+        "welch_df": 355.97760840445574,
+        "welch_p": 1.9060112190725033e-18,
+        "welch_p_bonferroni": 1.5248089752580026e-17,
+        "levene_p": 1.5467189231218765e-06,
+        "mannwhitney_p": 2.9164608736257626e-24,
+        "cohens_d": 0.5858858107442972,
+        "significant": true
+      },
+      {
+        "variable": "temp_diff_k",
+        "mean_fail": 9.403834808259585,
+        "ci_fail_low": 9.27943346223623,
+        "ci_fail_high": 9.52823615428294,
+        "mean_ok": 10.0215712659145,
+        "ci_ok_low": 10.001859125072375,
+        "ci_ok_high": 10.041283406756627,
+        "diff": -0.6177364576549156,
+        "welch_t": -9.646334154906233,
+        "welch_df": 355.29924973305447,
+        "welch_p": 1.0385050034401204e-19,
+        "welch_p_bonferroni": 8.308040027520963e-19,
+        "levene_p": 5.59811145147746e-06,
+        "mannwhitney_p": 2.4033317324451243e-24,
+        "cohens_d": -0.6209146984640135,
+        "significant": true
+      },
+      {
+        "variable": "power_w",
+        "mean_fail": 7282.81948539945,
+        "ci_fail_low": 7085.056542737014,
+        "ci_fail_high": 7480.582428061886,
+        "mean_ok": 6244.547534104533,
+        "ci_ok_low": 6224.377250233893,
+        "ci_ok_high": 6264.717817975173,
+        "diff": 1038.271951294917,
+        "welch_t": 10.273287936033073,
+        "welch_df": 345.1166495856106,
+        "welch_p": 8.866370624217699e-22,
+        "welch_p_bonferroni": 7.093096499374159e-21,
+        "levene_p": 9.427153122547217e-54,
+        "mannwhitney_p": 1.6549114325280187e-53,
+        "cohens_d": 0.9880765168550886,
+        "significant": true
+      },
+      {
+        "variable": "strain_min_nm",
+        "mean_fail": 7187.938348082596,
+        "ci_fail_low": 6735.602426912074,
+        "ci_fail_high": 7640.274269253118,
+        "mean_ok": 4213.842707794225,
+        "ci_ok_low": 4159.802157099301,
+        "ci_ok_high": 4267.883258489149,
+        "diff": 2974.095640288371,
+        "welch_t": 12.841068129711626,
+        "welch_df": 347.7829348189773,
+        "welch_p": 3.69801683164766e-31,
+        "welch_p_bonferroni": 2.958413465318128e-30,
+        "levene_p": 1.3353616418080779e-60,
+        "mannwhitney_p": 1.3362452555864767e-37,
+        "cohens_d": 1.0717522781225808,
+        "significant": true
+      }
+    ],
+    "type_independence": {
+      "chi2": 13.75171680114931,
+      "df": 2,
+      "p": 0.0010324110359454081,
+      "min_expected": 34.0017,
+      "cramers_v": 0.03708330729742064,
+      "pL": 0.03916666666666667,
+      "pH": 0.020937188434695914,
+      "z_L_vs_H": 2.8475217860924253,
+      "p_two_sided_L_vs_H": 0.004406107827272211,
+      "diff_L_minus_H": 0.018229478231970755,
+      "diff_ci_low": 0.008100120305475522,
+      "diff_ci_high": 0.02835883615846599,
+      "relative_risk_L_vs_H": 1.870674603174603
+    }
+  },
+  "rules": [
+    {
+      "mode": "hdf",
+      "kind": "deterministic rule",
+      "recorded": 115,
+      "rule_flags": 115,
+      "true_pos": 115,
+      "false_pos": 0,
+      "false_neg": 0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "mode": "pwf",
+      "kind": "deterministic rule",
+      "recorded": 95,
+      "rule_flags": 95,
+      "true_pos": 95,
+      "false_pos": 0,
+      "false_neg": 0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "mode": "osf",
+      "kind": "deterministic rule",
+      "recorded": 98,
+      "rule_flags": 98,
+      "true_pos": 98,
+      "false_pos": 0,
+      "false_neg": 0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "mode": "twf",
+      "kind": "screening window",
+      "recorded": 46,
+      "rule_flags": 790,
+      "true_pos": 43,
+      "false_pos": 747,
+      "false_neg": 3,
+      "recall": 0.9347826086956522,
+      "precision": 0.05443037974683544
+    }
+  ],
+  "twf_outside_window_wear": [
+    198,
+    246,
+    253
+  ],
+  "regression": {
+    "intercept": 114.85622717588004,
+    "slope": -0.04865510789768572,
+    "slope_ci_low": -0.04918277834007836,
+    "slope_ci_high": -0.04812743745529308,
+    "slope_p": 0.0,
+    "r2": 0.7656724017579799,
+    "residual_se": 4.825942547359004,
+    "loglog_slope": -2.420320287161453,
+    "loglog_slope_se": 0.008508471326570595,
+    "loglog_r2": 0.8900297858994494,
+    "loglog_t_vs_minus1": -166.93013734747157,
+    "loglog_p_vs_minus1": 0.0
+  },
+  "logistic": {
+    "fit": {
+      "A_raw": {
+        "aic": 1929.9293715674562,
+        "pseudo_r2": 0.3536115494993137,
+        "llr_p": 8.285828709606852e-222
+      },
+      "B_physics": {
+        "aic": 1821.3247676034093,
+        "pseudo_r2": 0.39029041692066924,
+        "llr_p": 2.767606749727159e-245
+      }
+    },
+    "odds_ratios": [
+      {
+        "term": "air_temp_k",
+        "model": "A_raw",
+        "coef": 1.5401380058178669,
+        "se": 0.1448155982472243,
+        "p": 2.0446311670136716e-26,
+        "odds_ratio": 4.665234056005504,
+        "or_ci_low": 3.512417858316276,
+        "or_ci_high": 6.196417873739723
+      },
+      {
+        "term": "process_temp_k",
+        "model": "A_raw",
+        "coef": -1.0994884164853658,
+        "se": 0.1430683366225751,
+        "p": 1.529280995008774e-14,
+        "odds_ratio": 0.33304141862355285,
+        "or_ci_low": 0.2516044157601954,
+        "or_ci_high": 0.4408372014603408
+      },
+      {
+        "term": "rpm",
+        "model": "A_raw",
+        "coef": 2.066471631268222,
+        "se": 0.0953586232759943,
+        "p": 3.8927438814359523e-104,
+        "odds_ratio": 7.896910691379697,
+        "or_ci_low": 6.550701636797399,
+        "or_ci_high": 9.519773899840597
+      },
+      {
+        "term": "torque_nm",
+        "model": "A_raw",
+        "coef": 2.7973959798145045,
+        "se": 0.11456250135855742,
+        "p": 1.0992406866183374e-131,
+        "odds_ratio": 16.401880285523962,
+        "or_ci_low": 13.103214780246,
+        "or_ci_high": 20.530967507777426
+      },
+      {
+        "term": "tool_wear_min",
+        "model": "A_raw",
+        "coef": 0.8458204070558132,
+        "se": 0.07224209870143736,
+        "p": 1.1579566833707023e-31,
+        "odds_ratio": 2.329888487652756,
+        "or_ci_low": 2.022285880124281,
+        "or_ci_high": 2.6842794177859965
+      },
+      {
+        "term": "type_M",
+        "model": "A_raw",
+        "coef": -0.3183413484848848,
+        "se": 0.14813459105370025,
+        "p": 0.031634339845794494,
+        "odds_ratio": 0.7273544646900469,
+        "or_ci_low": 0.5440686681830179,
+        "or_ci_high": 0.9723855613140743
+      },
+      {
+        "term": "type_H",
+        "model": "A_raw",
+        "coef": -0.5957834174908095,
+        "se": 0.261371602120698,
+        "p": 0.02264034737494512,
+        "odds_ratio": 0.551130631321084,
+        "or_ci_low": 0.3301981519640006,
+        "or_ci_high": 0.9198869556771229
+      },
+      {
+        "term": "temp_diff_k",
+        "model": "B_physics",
+        "coef": -0.8624477088705609,
+        "se": 0.07381836359292605,
+        "p": 1.5501380561138668e-31,
+        "odds_ratio": 0.4221275713425236,
+        "or_ci_low": 0.3652661390888605,
+        "or_ci_high": 0.48784069317793394
+      },
+      {
+        "term": "rpm",
+        "model": "B_physics",
+        "coef": -0.6272357885510698,
+        "se": 0.1386311574847133,
+        "p": 6.054027708208997e-06,
+        "odds_ratio": 0.5340660339679604,
+        "or_ci_low": 0.4069976512843939,
+        "or_ci_high": 0.7008063258796586
+      },
+      {
+        "term": "power_w",
+        "model": "B_physics",
+        "coef": -0.46110499930060783,
+        "se": 0.13775959528227794,
+        "p": 0.0008164066789797044,
+        "odds_ratio": 0.6305864627843057,
+        "or_ci_low": 0.48137492407194626,
+        "or_ci_high": 0.8260490257431681
+      },
+      {
+        "term": "power_sq",
+        "model": "B_physics",
+        "coef": 1.299158579292302,
+        "se": 0.07858032106355876,
+        "p": 2.1275152825773012e-61,
+        "odds_ratio": 3.6662105439666743,
+        "or_ci_low": 3.1428938384777765,
+        "or_ci_high": 4.276663623866613
+      },
+      {
+        "term": "strain_min_nm",
+        "model": "B_physics",
+        "coef": 0.9386506971497248,
+        "se": 0.07230028516594782,
+        "p": 1.534381712380852e-38,
+        "odds_ratio": 2.5565295574314524,
+        "or_ci_low": 2.2187517038029694,
+        "or_ci_high": 2.9457299646545114
+      },
+      {
+        "term": "type_M",
+        "model": "B_physics",
+        "coef": -0.3707909470711345,
+        "se": 0.15654760628317374,
+        "p": 0.017857931185744386,
+        "odds_ratio": 0.6901882123454076,
+        "or_ci_low": 0.5078248789803438,
+        "or_ci_high": 0.9380394466238582
+      },
+      {
+        "term": "type_H",
+        "model": "B_physics",
+        "coef": -0.5481689230354471,
+        "se": 0.27145147187668134,
+        "p": 0.0434457301407374,
+        "odds_ratio": 0.5780072176896172,
+        "or_ci_low": 0.33952624454063285,
+        "or_ci_high": 0.9839956382556165
+      }
+    ]
+  },
+  "models": {
+    "Logistic (raw sensors)": {
+      "roc_auc": 0.8805464214671376,
+      "avg_precision": 0.40081288459702846,
+      "oof_roc_auc_train": 0.8975681154157862,
+      "threshold": 0.2191604094575276,
+      "tp": 44,
+      "fp": 58,
+      "fn": 58,
+      "tn": 2840,
+      "recall": 0.43137254901960786,
+      "precision": 0.43137254901960786
+    },
+    "Logistic (physics features)": {
+      "roc_auc": 0.9109832338732594,
+      "avg_precision": 0.45800728062573726,
+      "oof_roc_auc_train": 0.9069764685110283,
+      "threshold": 0.19682057894626467,
+      "tp": 45,
+      "fp": 55,
+      "fn": 57,
+      "tn": 2843,
+      "recall": 0.4411764705882353,
+      "precision": 0.45
+    },
+    "Random forest (benchmark)": {
+      "roc_auc": 0.9784773812906805,
+      "avg_precision": 0.893052337199512,
+      "oof_roc_auc_train": 0.9601034045385946,
+      "threshold": 0.47842919584430166,
+      "tp": 88,
+      "fp": 5,
+      "fn": 14,
+      "tn": 2893,
+      "recall": 0.8627450980392157,
+      "precision": 0.946236559139785
+    },
+    "_meta": {
+      "train_size": 7000,
+      "test_size": 3000,
+      "test_failures": 102,
+      "baseline_ap": 0.034,
+      "threshold_method": "F1-maximising threshold on 5-fold out-of-fold training predictions"
+    }
+  }
+}

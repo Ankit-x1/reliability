@@ -1,0 +1,5 @@
+mode,kind,recorded,rule_flags,true_pos,false_pos,false_neg,recall,precision
+hdf,deterministic rule,115,115,115,0,0,1,1
+pwf,deterministic rule,95,95,95,0,0,1,1
+osf,deterministic rule,98,98,98,0,0,1,1
+twf,screening window,46,790,43,747,3,0.934783,0.0544304

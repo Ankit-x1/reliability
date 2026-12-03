@@ -1,0 +1,5 @@
+variable,mean,sd,skewness,excess_kurtosis,dagostino_p_full_n,shapiro_n500_p,fail_to_reject_normal_n500
+air_temp_k,300.005,2.00026,0.114257,-0.836144,1.00725e-223,2.19447e-05,False
+process_temp_k,310.006,1.48373,0.015025,-0.500084,2.92913e-42,0.00270751,False
+rpm,1538.78,179.284,1.99287,7.38865,0,1.99549e-21,False
+torque_nm,39.9869,9.96893,-0.00951517,-0.0138339,0.899152,0.739791,True
