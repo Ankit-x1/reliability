@@ -4,7 +4,7 @@
 
 **Probability models, statistical inference and predictive modelling of industrial machine failures**
 
-**Ankit Karki** · [GitHub repository](https://github.com/Ankit-x1/reliability) · [Project website](https://ankit-x1.github.io/reliability/)
+**Ankit Karki** · [Project website](https://ankit-x1.github.io/reliability/)
 
 ![Operating envelope](results/figures/04_operating_envelope.png)
 
