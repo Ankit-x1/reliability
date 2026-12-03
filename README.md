@@ -235,7 +235,7 @@ The random forest performs best among the three evaluated models. Its tree split
 
 ```text
 reliability/
-├── README.md                 # generated research report
+├── README.md                 # research report
 ├── index.html                # generated static website (GitHub Pages root)
 ├── requirements.txt
 ├── data/README.md            # data dictionary and source-data notes
