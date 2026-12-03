@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Reliability Lab | Ankit Karki</title>
+<meta name="author" content="Ankit Karki">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="Probability, inference and predictive modelling of industrial machine failures (AI4I 2020).">
+<style>
+:root{color-scheme:light;--ink:#172436;--muted:#637184;--line:#dfe6ee;--paper:#f3f6fa;--card:#fff;--navy:#10243a;--blue:#2b6da8;--teal:#27a7a0;--accent:#d6a15b;--red:#c64d4d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 18%,rgba(39,167,160,.26),transparent 28%),linear-gradient(125deg,#0d1e31 0%,#173c5b 58%,#1d5a75 100%);color:#fff;padding:72px 0 76px}
+.hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-120px;bottom:-260px;box-shadow:0 0 0 44px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02)}
+.hero .wrap{position:relative;z-index:1}.eyebrow{margin:0 0 12px;text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:750;color:#9ed8d4}
+.hero h1{max-width:820px;margin:0 0 16px;font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-.045em}
+.lede{max-width:780px;margin:0 0 22px;color:#dbe7f0;font-size:clamp(17px,2vw,20px);line-height:1.55}
+.meta{margin:0;color:#b6c8d8;font-size:14px}.hero .meta a{color:#a9e4df;font-weight:650}
+.site-nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;gap:24px;overflow-x:auto;white-space:nowrap;padding-top:13px;padding-bottom:13px}.nav-inner a{font-size:12px;font-weight:750;color:#4c5d70;letter-spacing:.02em}
+main.wrap{padding-top:22px;padding-bottom:24px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.card{min-height:142px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 8px 24px rgba(19,41,64,.045);font-size:13px;color:var(--muted)}
+.card .big{font-size:clamp(27px,3vw,36px);line-height:1.05;font-weight:800;letter-spacing:-.04em;color:var(--navy)}
+.card:nth-child(2) .big{color:#168982}.card:nth-child(3) .big{color:#b27a36}.card:nth-child(4) .big{color:#326fa9}
+.card small{display:block;margin-top:5px;color:#8290a0;font-size:11px}
+section{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 32px;box-shadow:0 8px 24px rgba(19,41,64,.035)}
+h2{margin:0 0 14px;color:var(--navy);font-size:22px;line-height:1.25;letter-spacing:-.025em}
+p{margin:10px 0 14px}ul,ol{padding-left:23px}li{margin:6px 0}
+figure{margin:18px 0 22px}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:11px;background:#fff}figcaption{margin-top:8px;color:var(--muted);font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tablewrap{width:100%;overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:0}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{background:#f1f5f9;color:#425266;font-size:11px;text-transform:uppercase;letter-spacing:.055em}
+tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8fafc}
+.takeaways{border-left:4px solid var(--teal)}.takeaways li{padding-left:3px}
+pre{overflow-x:auto;padding:18px 20px;border-radius:11px;background:#101d2b;color:#dce8f2;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+footer{padding:28px 0 46px;color:#718096;font-size:12px}footer a{font-weight:650}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:58px 0 65px}}
+@media(max-width:620px){.wrap{width:min(100% - 26px,1120px)}.hero{padding:48px 0 58px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{min-height:132px;padding:14px}.card .big{font-size:26px}section{padding:21px 18px;border-radius:13px}.grid2{grid-template-columns:1fr}.nav-inner{gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">Engineering probability &amp; statistics · Reliability · Predictive maintenance</p>
+  <h1>What drives machine failure?</h1>
+  <p class="lede">A statistical study of 10,000 milling operations from the AI4I 2020 dataset.
+  It uses probability models, hypothesis tests and predictive models to measure failure risk and see which conditions drive it.</p>
+  <p class="meta">Ankit Karki · <a href="https://github.com/Ankit-x1/reliability" target="_blank" rel="noopener noreferrer">View source code</a></p>
+</div></header>
+<nav class="site-nav" aria-label="Project sections"><div class="wrap nav-inner">
+  <a href="#data">Data</a><a href="#probability">Probability</a><a href="#inference">Inference</a><a href="#models">Models</a><a href="#takeaways">Findings</a><a href="#limitations">Limitations</a>
+</div></nav>
+
+<main class="wrap">
+<section class="cards">
+  <div class="card"><span class="big">3.39%</span><span>overall failure rate<br><small>95% CI 3.05% – 3.76%</small></span></div>
+  <div class="card"><span class="big">68%</span><span>P(failure) when torque <em>and</em> tool wear are both in the top 10%<br><small>95% CI 58% – 77%, n = 92</small></span></div>
+  <div class="card"><span class="big">4.5×</span><span>observed variance of block failure counts vs the binomial model<br><small>Fano factor 4.33</small></span></div>
+  <div class="card"><span class="big">0.978</span><span>test ROC-AUC, random forest<br><small>vs 0.911 for logistic regression</small></span></div>
+</section>
+
+<section id="data">
+  <h2>1 · Problem and data</h2>
+  <p><strong>Question:</strong> How do operating conditions change the probability of machine failure? Do standard probability
+  models describe the failure process well enough to support maintenance decisions?</p>
+  <p>The data is the <a href="https://archive.ics.uci.edu/dataset/601">AI4I 2020 Predictive Maintenance Dataset</a> (UCI, CC BY 4.0).
+  <strong>The data is synthetic</strong>, and the CSV has no timestamps, so row order means consecutive UDI-ordered operations, not time.</p>
+  <p><strong>Data quality:</strong> no missing values. 9 rows are labelled as failures without a mode, and
+  18 rows have an RNF flag without a failure label. The CSV also differs from the UCI description.
+  The analysis uses the CSV as supplied and never relabels rows.</p>
+  <div class="tablewrap"><table><thead><tr><th>Quantity</th><th>UCI description</th><th>Observed in CSV</th></tr></thead><tbody><tr><td>L / M / H share</td><td>50% / 30% / 20%</td><td>60.00% / 29.97% / 10.03%</td></tr><tr><td>TWF failures</td><td>51</td><td>46</td></tr><tr><td>HDF failures</td><td>115</td><td>115</td></tr><tr><td>PWF failures</td><td>95</td><td>95</td></tr><tr><td>OSF failures</td><td>98</td><td>98</td></tr><tr><td>RNF failures</td><td>5</td><td>19</td></tr></tbody></table></div>
+  <div class="grid2">
+  <figure><img src="results/figures/01_failure_modes.png" alt="Failure counts by mode. One failure can have more than one mode." loading="lazy"><figcaption>Failure counts by mode. One failure can have more than one mode.</figcaption></figure>
+  <figure><img src="results/figures/13_correlation_matrix.png" alt="Pearson correlations. Torque and speed are strongly negatively correlated." loading="lazy"><figcaption>Pearson correlations. Torque and speed are strongly negatively correlated.</figcaption></figure>
+  </div>
+</section>
+
+<section id="probability">
+  <h2>2 · Probability: conditional risk and Bayes' theorem</h2>
+  <p>P(F | L) = 3.92%, P(F | M) = 2.77%, P(F | H) = 2.09%.
+  By the law of total probability these combine to P(F) = 3.39%. Using Bayes' theorem with the
+  <em>observed</em> type shares, L products make up 60% of production but <strong>69.3%</strong> of failures.</p>
+  <div class="grid2">
+  <figure><img src="results/figures/02_failure_rate_by_type.png" alt="Failure rate by product type, 95% Wilson CIs." loading="lazy"><figcaption>Failure rate by product type, 95% Wilson CIs.</figcaption></figure>
+  <figure><img src="results/figures/05_conditional_risk_heatmap.png" alt="P(F) across torque and tool-wear quintiles." loading="lazy"><figcaption>P(F) across torque and tool-wear quintiles.</figcaption></figure>
+  </div>
+  <p>Let A = torque ≥ 52.6 N·m and B = wear ≥ 195 min (each is the top 10%).
+  P(A ∩ B) = 0.0092, while P(A)P(B) = 0.0105. A χ² test shows no significant association
+  (χ² = 2.04, p = 0.153). That does not prove independence. Their <em>effect</em> on failure is strongly interactive:</p>
+  <div class="tablewrap"><table><thead><tr><th>Condition</th><th>Failures / n</th><th>P(F)</th><th>95% Wilson CI</th></tr></thead><tbody><tr><td>Neither stress</td><td>86 / 8041</td><td>1.1%</td><td>0.9% – 1.3%</td></tr><tr><td>High torque (A)</td><td>185 / 1014</td><td>18.2%</td><td>16.0% – 20.7%</td></tr><tr><td>High wear (B)</td><td>131 / 1037</td><td>12.6%</td><td>10.7% – 14.8%</td></tr><tr><td><strong>Both (A ∩ B)</strong></td><td>63 / 92</td><td>68.5%</td><td>58.4% – 77.1%</td></tr></tbody></table></div>
+</section>
+
+<section id="discrete-models">
+  <h2>3 · Discrete models: are failures binomial?</h2>
+  <p>The failures are counted in 100 blocks of 100 consecutive UDI-ordered operations and compared with Binomial(100, 0.0339).
+  Poisson(λ = 3.39) is nearly identical.</p>
+  <div class="tablewrap"><table><thead><tr><th>Statistic</th><th>Value</th></tr></thead><tbody><tr><td>Binomial mean / variance</td><td>3.39 / 3.28</td></tr><tr><td>Observed mean / variance</td><td>3.39 / 14.66</td></tr><tr><td>Fano factor (var / mean)</td><td>4.33</td></tr><tr><td>Observed var / binomial var</td><td><strong>4.48</strong></td></tr><tr><td>χ² goodness of fit</td><td>χ² = 42.3, df = 5, p = 5.1 × 10⁻⁸</td></tr></tbody></table></div>
+  <p>The binomial model is rejected. 76 blocks have three or fewer failures, while 8 have ten or more
+  (max 18). The counts vary more than independent trials with a constant p would allow, which is consistent with heterogeneity or dependence in the ordered
+  records; this block-level result alone does not establish a specific serial-correlation mechanism. The geometric baseline (1/p ≈ 29.5 operations to first failure) assumes independent trials, so it is not a time-to-failure prediction.</p>
+  <figure><img src="results/figures/06_binomial_poisson_blocks.png" alt="Observed failures per block vs binomial and Poisson models." loading="lazy"><figcaption>Observed failures per block vs binomial and Poisson models.</figcaption></figure>
+</section>
+
+<section id="continuous-models">
+  <h2>4 · Continuous distributions and the CLT</h2>
+  <p><strong>Torque</strong> (mean 39.99, SD 9.97): Shapiro-Wilk on a random subsample of 500 gives p = 0.740.
+  This is consistent with a normal model, though it does not prove normality.
+  The model predicts P(T &gt; 60) = 2.23%, and the observed value is 2.36%.
+  Above 60 N·m, P(F) = 41.9%.
+  <strong>Speed</strong> is right-skewed (skewness 1.99), and the lognormal fits better (ΔAIC = 1,728).
+  <strong>Tool wear</strong> is not uniform. Its mean is 108.0 vs 126.5 for a uniform, and a binned χ² GOF with df = 7 gives p = 5.4 × 10⁻²⁷⁰.</p>
+  <figure><img src="results/figures/07_normal_qq.png" alt="Normal Q-Q plots (random subsample of 1,000)." loading="lazy"><figcaption>Normal Q-Q plots (random subsample of 1,000).</figcaption></figure>
+  <p>The means of n = 30 values from skewed rpm data are approximately normal. Their simulated SE is 33.0, compared with σ/√n = 32.7.</p>
+  <figure><img src="results/figures/08_clt_demo.png" alt="CLT: skewed population, approximately normal sampling distribution." loading="lazy"><figcaption>CLT: skewed population, approximately normal sampling distribution.</figcaption></figure>
+</section>
+
+<section id="inference">
+  <h2>5 · Hypothesis testing: failed vs healthy operations</h2>
+  <p>H₀: μ<sub>fail</sub> = μ<sub>ok</sub>, α = 0.05. Welch's t-test is used because Levene's test rejects equal variances for 7 of 8 variables.
+  Bonferroni correction covers 8 tests, and Mann-Whitney U is the distribution-free cross-check.</p>
+  <div class="tablewrap"><table><thead><tr><th>Variable</th><th>Mean (fail)</th><th>Mean (ok)</th><th>Cohen's d</th><th>Welch p (Bonf.)</th><th>Mann-Whitney p</th></tr></thead><tbody><tr><td>Torque (N·m)</td><td>50.17</td><td>39.63</td><td>+1.08</td><td>2.9 × 10⁻²⁶</td><td>2.3 × 10⁻⁶⁴</td></tr><tr><td>Wear × torque (min·N·m)</td><td>7,187.94</td><td>4,213.84</td><td>+1.07</td><td>3.0 × 10⁻³⁰</td><td>1.3 × 10⁻³⁷</td></tr><tr><td>Power (W)</td><td>7,282.82</td><td>6,244.55</td><td>+0.99</td><td>7.1 × 10⁻²¹</td><td>1.7 × 10⁻⁵³</td></tr><tr><td>ΔT, process − air (K)</td><td>9.40</td><td>10.02</td><td>-0.62</td><td>8.3 × 10⁻¹⁹</td><td>2.4 × 10⁻²⁴</td></tr><tr><td>Tool wear (min)</td><td>143.78</td><td>106.69</td><td>+0.59</td><td>1.5 × 10⁻¹⁷</td><td>2.9 × 10⁻²⁴</td></tr><tr><td>Air temperature (K)</td><td>300.89</td><td>299.97</td><td>+0.46</td><td>1.6 × 10⁻¹³</td><td>8.7 × 10⁻¹⁷</td></tr><tr><td>Rotational speed (rpm)</td><td>1,496.49</td><td>1,540.26</td><td>-0.24</td><td>0.301</td><td>9.7 × 10⁻⁶³</td></tr><tr><td>Process temperature (K)</td><td>310.29</td><td>310.00</td><td>+0.20</td><td>9.2 × 10⁻⁴</td><td>6.5 × 10⁻⁵</td></tr></tbody></table></div>
+  <figure><img src="results/figures/03_distributions_by_failure.png" alt="Distributions of each variable for failed vs non-failed operations." loading="lazy"><figcaption>Distributions of each variable for failed vs non-failed operations.</figcaption></figure>
+  <p><strong>Rotational speed:</strong> the means barely differ (Welch p = 0.301), but Mann-Whitney gives p = 9.7 × 10⁻⁶³.
+  Failures occur at both speed extremes, and those cancel in the mean. Product type and failure are dependent (χ² = 13.75, p = 0.001),
+  but the association is weak (V = 0.037). In a two-sided test of L vs H, p = 0.004, and the 95% CI for p<sub>L</sub> − p<sub>H</sub> is 0.81% to 2.84%.</p>
+  <div class="grid2">
+  <figure><img src="results/figures/09_effect_sizes.png" alt="Standardised mean differences." loading="lazy"><figcaption>Standardised mean differences.</figcaption></figure>
+  <figure><img src="results/figures/04_operating_envelope.png" alt="Failures concentrate at the low-speed/high-torque and high-speed/low-torque extremes." loading="lazy"><figcaption>Failures concentrate at the low-speed/high-torque and high-speed/low-torque extremes.</figcaption></figure>
+  </div>
+</section>
+
+<section id="failure-rules">
+  <h2>6 · Reconstructing the documented failure rules</h2>
+  <p>The labels were generated from rules in the dataset description. Reproducing them checks our feature engineering and reading of the documentation.
+  It is not independent validation of a physical model.</p>
+  <div class="tablewrap"><table><thead><tr><th>Rule</th><th>Recorded</th><th>Flagged</th><th>Missed</th><th>False flags</th><th>Recall</th><th>Precision</th></tr></thead><tbody><tr><td>Heat dissipation: ΔT < 8.6 K and rpm < 1380</td><td>115</td><td>115</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr><tr><td>Power: P < 3,500 W or P > 9,000 W</td><td>95</td><td>95</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr><tr><td>Overstrain: wear × torque > 11k / 12k / 13k min·N·m (L / M / H)</td><td>98</td><td>98</td><td>0</td><td>0</td><td>100.0%</td><td>100.0%</td></tr><tr><td>Tool wear: 200 ≤ wear ≤ 240 min (screening window)</td><td>46</td><td>790</td><td>3</td><td>747</td><td>93.5%</td><td>5.4%</td></tr></tbody></table></div>
+  <p>The heat, power and overstrain rules are reproduced exactly. The 200–240 min window is a <strong>broad screening condition</strong>. It catches
+  43 of 46 recorded tool-wear failures, but it produces 747 false flags and misses 3 cases
+  (wear = 198, 246, 253 min).</p>
+</section>
+
+<section id="models">
+  <h2>7 · Regression and predictive modelling</h2>
+  <p><strong>Linear regression:</strong> torque = 114.86 − 0.0487 × rpm, with a 95% CI for the slope of [-0.0492, -0.0481]
+  and R² = 0.766. The residuals are curved. A log-log fit gives slope -2.42, and the test of H₀: slope = −1 gives p < 10⁻³⁰⁰.</p>
+  <figure><img src="results/figures/10_regression_torque_rpm.png" alt="Torque vs speed regression and residuals." loading="lazy"><figcaption>Torque vs speed regression and residuals.</figcaption></figure>
+  <p><strong>Logistic regression:</strong> physics features beat raw sensors (AIC 1,821 vs 1,930).
+  A 1 SD increase in wear × torque multiplies the odds of failure by 2.56 (95% CI 2.22 – 2.95).
+  The power² term (OR 3.67) captures the higher risk at both power extremes.</p>
+  <figure><img src="results/figures/11_odds_ratios.png" alt="Odds ratios per SD, 95% CIs." loading="lazy"><figcaption>Odds ratios per SD, 95% CIs.</figcaption></figure>
+  <p><strong>Hold-out evaluation:</strong> 7,000 training and 3,000 test operations (102 test failures).
+  Features and scaling are fitted on training rows only, and the decision threshold comes from out-of-fold training predictions. The test set is used once.</p>
+  <div class="tablewrap"><table><thead><tr><th>Model</th><th>ROC-AUC</th><th>Avg. precision</th><th>Recall</th><th>Precision</th><th>TP / FP / FN</th></tr></thead><tbody><tr><td>Logistic (raw sensors)</td><td>0.881</td><td>0.401</td><td>43.1%</td><td>43.1%</td><td>44 / 58 / 58</td></tr><tr><td>Logistic (physics features)</td><td>0.911</td><td>0.458</td><td>44.1%</td><td>45.0%</td><td>45 / 55 / 57</td></tr><tr><td>Random forest (benchmark)</td><td>0.978</td><td>0.893</td><td>86.3%</td><td>94.6%</td><td>88 / 5 / 14</td></tr></tbody></table></div>
+  <p>The random forest performs best among the three evaluated candidates. Tree splits can represent nonlinear thresholds and combinations of operating conditions that are not represented by the two specified logistic-regression feature sets. This is a comparison of the tested models, not proof that every logistic model would perform worse.</p>
+  <figure><img src="results/figures/12_model_curves.png" alt="ROC and precision-recall curves on the held-out test set." loading="lazy"><figcaption>ROC and precision-recall curves on the held-out test set.</figcaption></figure>
+</section>
+
+<section id="takeaways" class="takeaways">
+  <h2>Engineering takeaways</h2>
+  <ol>
+    <li><strong>Monitor combined stress.</strong> High torque together with high wear raises P(F) from 3.4% to 68.5%
+    (95% CI 58.4% – 77.1%). Type-specific wear × torque thresholds capture this interaction.</li>
+    <li><strong>Use two-sided power limits.</strong> Failures occur at both ends of the power range.</li>
+    <li><strong>Don't plan with a binomial model.</strong> Block-to-block variance is 4.5× the binomial prediction.</li>
+    <li><strong>L-grade products fail 1.9× as often as H-grade.</strong> The difference is significant but small in absolute terms.</li>
+  </ol>
+</section>
+
+<section id="limitations">
+  <h2>Limitations</h2>
+  <ul>
+    <li>The data is synthetic, and the failure labels come from programmed rules.</li>
+    <li>The CSV differs from its UCI description (type shares, TWF and RNF counts, 27 inconsistent labels).</li>
+    <li>There are no timestamps, so clustering refers to row order and time-based conclusions are not possible.</li>
+    <li>The tests treat rows as independent, but Section 3 suggests dependence, so the p-values may be optimistic.</li>
+    <li>The test metrics come from a single hold-out split.</li>
+  </ul>
+</section>
+
+<section id="reproduce">
+  <h2>Reproduce</h2>
+<pre><code>git clone https://github.com/Ankit-x1/reliability.git
+pip install -r requirements.txt
+python scripts/download_data.py
+python scripts/run_analysis.py</code></pre>
+</section>
+</main>
+<footer><div class="wrap">Designed and developed by <strong>Ankit Karki</strong>. Dataset: Matzka (2020), AI4I 2020 Predictive Maintenance Dataset, UCI ML Repository, DOI 10.24432/C5HS5C, CC BY 4.0. <a href="https://github.com/Ankit-x1/engineering-reliability-lab" target="_blank" rel="noopener noreferrer">Source repository</a>.</div></footer>
+</body>
+</html>
