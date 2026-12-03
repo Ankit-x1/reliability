@@ -21,7 +21,7 @@ CV_FOLDS = 5            # folds for out-of-fold threshold selection on the train
 # ---- Project publishing metadata ----
 GITHUB_USER = "Ankit-x1"
 AUTHOR = "Ankit Karki"
-REPO_NAME = "engineering-reliability-lab"
+REPO_NAME = "reliability"
 REPO_URL = f"https://github.com/{GITHUB_USER}/{REPO_NAME}"
 SITE_URL = f"https://{GITHUB_USER.lower()}.github.io/{REPO_NAME}/"
 
